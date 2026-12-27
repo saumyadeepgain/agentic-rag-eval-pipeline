@@ -1,18 +1,33 @@
-# Agentic RAG with an Evaluation Harness
+# Evaluating retrieval and answer quality in an agentic RAG pipeline
 
-A retrieval-augmented QA pipeline with hybrid search, cross-encoder reranking and a
-**bounded corrective agent loop** (route → retrieve → grade → rewrite → generate or
-abstain), plus an evaluation harness that measures it: deterministic retrieval metrics
-on document IDs, structured LLM-as-a-judge metrics, latency and cost, saved per run so
-that configurations can be compared.
+When a question goes unanswered, did search miss the evidence, did reranking discard it, or did the model decline to answer? This project records each step so that dense retrieval, hybrid search, reranking and an agent loop can be compared on the same questions.
 
-> [!IMPORTANT]
-> **No benchmark results yet.** The previous version of this README reported RAGAS
-> scores (+22% faithfulness, +37% context precision), injection-resistance rates and
-> latency/cost figures that were never measured: the files in `results/` were generated
-> by `random.uniform` in `scripts/mock_data.py`. [`docs/AUDIT.md`](docs/AUDIT.md) documents
-> that and every bug found in the old code. This version produces real numbers when run
-> with an API key; the table below stays empty until that has been done.
+[Run without an API key](#offline-retrieval-baseline) · [Evaluation logic](src/evaluator.py) · [Compare runs](src/compare_runs.py) · [Engineering audit](docs/AUDIT.md)
+
+## Offline retrieval baseline
+
+**BM25 recovered 77.1% of associated documents in the top five on average.** The lowest recall was on the ten legal questions. Review missed documents there before deciding whether an extra model call is worthwhile.
+
+89 documents, 30 questions
+
+| Domain | Questions | Recall@1 | Recall@5 | MRR | nDCG@5 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Finance | 10 | 0.350 | 0.833 | 1.000 | 0.861 |
+| Biomedical | 10 | 0.200 | 0.880 | 1.000 | 0.906 |
+| Legal | 10 | 0.200 | 0.600 | 0.377 | 0.399 |
+| Overall | 30 | 0.250 | 0.771 | 0.792 | 0.722 |
+
+The [baseline](scripts/retrieval_baseline.py) ranks whole documents by text alone against the pooled [RAGBench excerpts](data/ragbench_samples). It uses the repository’s BM25 implementation and deterministic tie breaking. MRR uses the first relevant hit in the full positive-score ranking. Recall and nDCG use the cutoffs in the table.
+
+The source documents paired with each question serve as approximate relevance labels. Some can be off-topic. Ten questions per domain support a reproducible example, with limited evidence for generalization. These results measure retrieval only. The agent, answer generation and model-based judges have separate evaluation paths.
+
+From the repository root with a fresh Python 3.12 environment, run the following.
+
+```bash
+python -m pip install -e ".[dev]"
+python -m scripts.retrieval_baseline
+python -m pytest -q
+```
 
 ## How it works
 
@@ -174,19 +189,9 @@ Each run writes `results/<UTC timestamp>_<mode>[_<name>]/`:
 | `worst_cases.jsonl`, `worst_cases.md` | the lowest-scoring questions with full traces, for error analysis |
 | `run.log` | the run's log as JSON lines |
 
-## Benchmark
+## Compare full pipeline configurations
 
-| Configuration | Recall@5 | MRR | Faithfulness | Answer relevancy | Context precision | Abstention accuracy | p50 latency | Cost / query |
-|---|---|---|---|---|---|---|---|---|
-| Dense RAG (`naive`) | — | — | — | — | — | — | — | — |
-| Hybrid BM25 + dense (`hybrid`) | — | — | — | — | — | — | — | — |
-| Hybrid + rerank (`hybrid_rerank`) | — | — | — | — | — | — | — | — |
-| Agentic RAG (`agentic`) | — | — | — | — | — | — | — | — |
-
-*Not measured yet: this environment has no API key.* To fill the table, run `make
-eval-all` on the 30-question set, then take the numbers from each run's `report.json` or
-from `python -m src.compare_runs <A> <B> --markdown`. Report each mean with its 95% CI
-and `n`: with 30 questions, differences smaller than the CIs are noise.
+Full model results remain unmeasured. The provider-backed commands above can incur charges. Report retrieval, answer quality, abstention, latency and cost separately. Compare matched queries and include sample counts and uncertainty for each metric.
 
 ## Evaluation methodology
 
