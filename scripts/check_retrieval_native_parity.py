@@ -20,7 +20,6 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     # Lazy imports: none of these functions initiate a provider/model/index call.
     from scripts.prepare_ragbench import convert
-
     from src.evaluator import retrieval_metrics
     from src.retriever import BM25Index, rank_indices
 
