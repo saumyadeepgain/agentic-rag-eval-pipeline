@@ -29,6 +29,37 @@ python -m scripts.retrieval_baseline
 python -m pytest -q
 ```
 
+## Which questions lose evidence?
+
+**All five complete misses for word TF-IDF at five results were legal queries.** Moving to ten results recovers two of those five. The current BM25 baseline still has the best overall recall at five. Before increasing the context budget for every request, inspect [the missed document IDs](docs/retrieval_audit.csv) for `legal-01`, `legal-03` and `legal-08`. Those three still have no match in the top ten for word search.
+
+The [audit](scripts/retrieval_audit.py) reuses the baseline document IDs, table rendering, corpus order and approximate relevance labels. It fits TF-IDF on documents alone, then scores questions with cosine similarity. Words use unigrams and bigrams with English stop words removed. Characters use within-word 3–5 grams. Fusion sums 1 / (60 + rank) over positive hits from both retrievers. Each question gets equal weight. A complete miss means zero associated documents in the first five results.
+
+| Scope | Method | Queries | R@1 | R@5 | R@10 | Zero hits at 5 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| All | Words | 30 | 25.0% | 72.4% | 83.8% | 5 |
+| All | Characters | 30 | 18.3% | 70.2% | 89.3% | 7 |
+| All | Fusion | 30 | 25.0% | 70.9% | 91.3% | 6 |
+| Finance | Words | 10 | 35.0% | 83.3% | 93.3% | 0 |
+| Finance | Characters | 10 | 35.0% | 86.7% | 90.0% | 0 |
+| Finance | Fusion | 10 | 35.0% | 86.7% | 90.0% | 0 |
+| Biomedical | Words | 10 | 20.0% | 84.0% | 88.0% | 0 |
+| Biomedical | Characters | 10 | 20.0% | 94.0% | 98.0% | 0 |
+| Biomedical | Fusion | 10 | 20.0% | 86.0% | 94.0% | 0 |
+| Legal | Words | 10 | 20.0% | 50.0% | 70.0% | 5 |
+| Legal | Characters | 10 | 0.0% | 30.0% | 80.0% | 7 |
+| Legal | Fusion | 10 | 20.0% | 40.0% | 90.0% | 6 |
+
+Use a separate environment for this optional audit. The output contains IDs and scores only. The source questions and answer text stay in the original sample files.
+
+```bash
+python -m pip install numpy scikit-learn
+python -m scripts.check_retrieval_audit
+python -m scripts.retrieval_audit --out retrieval_audit.csv
+```
+
+The next test is to label relevant passages in a larger held-out legal sample and compare a reranked top ten with the original five. The current sample cannot establish an improvement in generated answers.
+
 ## How it works
 
 ```mermaid
