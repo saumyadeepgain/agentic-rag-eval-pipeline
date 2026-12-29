@@ -1,0 +1,3 @@
+# Optional extras for the offline lexical comparison only (no API client or GPU needed).
+numpy>=1.26,<3
+scikit-learn>=1.4,<2

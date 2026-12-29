@@ -290,3 +290,8 @@ and closing tags inside them are escaped.
 
 `data/` contains samples of [RAGBench](https://huggingface.co/datasets/rungalileo/ragbench)
 (FinQA, PubMedQA and CUAD subsets); see the dataset card for its licence.
+
+
+## Offline lexical comparison (optional)
+
+The [lexical comparison](docs/RETRIEVAL_COMPARISON.md) evaluates word and character TF-IDF and rank fusion alongside BM25 on the same 30-query/89-ID pooled RAGBench sample. Under common table rendering, mean Recall@5 is 77.1% BM25, 72.4% word TF-IDF, 70.2% character TF-IDF and 70.9% word/character fusion. Source-associated document IDs are approximate relevance labels, not verified answer quality. The original raw-input comparison is separately documented. No model API or new dataset redistribution is needed.
