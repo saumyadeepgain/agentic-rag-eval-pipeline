@@ -1,4 +1,5 @@
 """Dependency-light tests for the additive offline comparison."""
+
 from __future__ import annotations
 
 import importlib.util
@@ -82,7 +83,7 @@ class RetrievalComparisonTests(unittest.TestCase):
     def test_non_mapping_record_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            (root / "finance_10.json").write_text(json.dumps([None]*10), encoding="utf-8")
+            (root / "finance_10.json").write_text(json.dumps([None] * 10), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "Invalid record"):
                 load_samples(root)
 

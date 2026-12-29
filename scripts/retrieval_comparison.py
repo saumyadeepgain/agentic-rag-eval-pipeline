@@ -3,6 +3,7 @@
 The BM25 tokenization/scoring mirrors the repository's existing BM25Index.
 All methods share the same document universe, relevance IDs, ranking policy and metrics.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -19,12 +20,14 @@ from statistics import mean
 import numpy as np
 
 DOMAINS = ("finance", "biomedical", "legal")
-STOPWORDS = frozenset((
-    "a an the of to in on for and or is are was were be been being by with as at from that this "
-    "these those it its what which who whom whose when where why how do does did can could should "
-    "would will may might there their than then into about over under between during per vs not "
-    "no any all each other such only own same so too very just also"
-).split())
+STOPWORDS = frozenset(
+    (
+        "a an the of to in on for and or is are was were be been being by with as at from that this "
+        "these those it its what which who whom whose when where why how do does did can could should "
+        "would will may might there their than then into about over under between during per vs not "
+        "no any all each other such only own same so too very just also"
+    ).split()
+)
 WORD = re.compile(r"\w+", re.UNICODE)
 METHODS = ("BM25", "Word_TFIDF", "Character_TFIDF", "Word_Character_RRF")
 
@@ -61,18 +64,18 @@ def load_samples(samples_dir: Path, *, text_mode: str = "rendered") -> tuple[lis
             raise ValueError(f"{domain} must contain exactly 10 sample records")
         for i, row in enumerate(rows):
             if not isinstance(row, dict):
-                raise ValueError(f"Invalid record {domain}-{i+1}")
+                raise ValueError(f"Invalid record {domain}-{i + 1}")
             if not isinstance(row.get("question"), str) or not row["question"].strip():
-                raise ValueError(f"Empty query {domain}-{i+1}")
+                raise ValueError(f"Empty query {domain}-{i + 1}")
             source = row.get("documents")
             if not isinstance(source, list) or not source or not all(isinstance(s, str) and s.strip() for s in source):
-                raise ValueError(f"Invalid document list for {domain}-{i+1}")
+                raise ValueError(f"Invalid document list for {domain}-{i + 1}")
             gold = list(range(len(docs), len(docs) + len(source)))
             for text in source:
                 transformed = render_table(text)
                 n_tables += int(transformed != text)
                 docs.append(transformed if text_mode == "rendered" else text)
-            queries.append({"id": f"{domain}-{i+1}", "domain": domain, "query": row["question"], "gold": gold})
+            queries.append({"id": f"{domain}-{i + 1}", "domain": domain, "query": row["question"], "gold": gold})
     if len(docs) != 89 or len(queries) != 30:
         raise ValueError(f"Expected 89 document IDs and 30 queries; found {len(docs)} and {len(queries)}")
     return docs, queries, {"input_sha256": input_hashes, "table_documents": n_tables}
@@ -94,8 +97,7 @@ class BM25Index:
         self.doc_len = np.asarray(lengths, dtype=np.float64)
         self.avg_len = float(self.doc_len.mean()) if self.n_docs and self.doc_len.sum() else 1.0
         self.idf = {
-            term: math.log(1.0 + (self.n_docs - len(p) + 0.5) / (len(p) + 0.5))
-            for term, p in self.postings.items()
+            term: math.log(1.0 + (self.n_docs - len(p) + 0.5) / (len(p) + 0.5)) for term, p in self.postings.items()
         }
 
     def scores(self, query: str) -> np.ndarray:
@@ -138,8 +140,9 @@ def tfidf_scores(docs: Sequence[str], queries: Sequence[str], analyzer: str, spa
     """Match Studio: fit corpus only, sublinear TF; cosine via normalized dot product."""
     from sklearn.feature_extraction.text import TfidfVectorizer
 
-    vec = TfidfVectorizer(analyzer=analyzer, ngram_range=span, sublinear_tf=True,
-                          stop_words="english" if analyzer == "word" else None)
+    vec = TfidfVectorizer(
+        analyzer=analyzer, ngram_range=span, sublinear_tf=True, stop_words="english" if analyzer == "word" else None
+    )
     try:
         corpus = vec.fit_transform(docs)
     except ValueError as exc:

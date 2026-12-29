@@ -3,6 +3,7 @@
 Run from the repository root after installing that repository's normal offline
 runtime dependencies. The separate comparison itself does not require these.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -19,6 +20,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     # Lazy imports: none of these functions initiate a provider/model/index call.
     from scripts.prepare_ragbench import convert
+
     from src.evaluator import retrieval_metrics
     from src.retriever import BM25Index, rank_indices
 
@@ -27,9 +29,9 @@ def main(argv: list[str] | None = None) -> int:
     assert docs == [row["text"] for row in native_docs], "Different corpus text/order"
     assert [q["query"] for q in queries] == [q["question"] for q in native_queries], "Different queries/order"
     positions = {row["doc_id"]: i for i, row in enumerate(native_docs)}
-    assert [q["gold"] for q in queries] == [
-        [positions[x] for x in q["gold_doc_ids"]] for q in native_queries
-    ], "Different associated document labels"
+    assert [q["gold"] for q in queries] == [[positions[x] for x in q["gold_doc_ids"]] for q in native_queries], (
+        "Different associated document labels"
+    )
     original = BM25Index(docs)
     candidate = comparison.BM25Index(docs)
     for q in queries:
