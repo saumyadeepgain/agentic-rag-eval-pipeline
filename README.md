@@ -8,7 +8,7 @@ When a question goes unanswered, did search miss the evidence, did reranking dis
 
 **BM25 recovered 77.1% of associated documents in the top five on average.** The lowest recall was on the ten legal questions. Review missed documents there before deciding whether an extra model call is worthwhile.
 
-89 documents, 30 questions
+89 associated document IDs, 30 questions
 
 | Domain | Questions | Recall@1 | Recall@5 | MRR | nDCG@5 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -28,6 +28,37 @@ python -m pip install -e ".[dev]"
 python -m scripts.retrieval_baseline
 python -m pytest -q
 ```
+
+## Which questions lose evidence?
+
+**All five complete misses for word TF-IDF at five results were legal queries.** Moving to ten results recovers two of those five. The current BM25 baseline still has the best overall recall at five. Before increasing the context budget for every request, inspect [the missed document IDs](docs/retrieval_audit.csv) for `legal-01`, `legal-03` and `legal-08`. Those three still have no match in the top ten for word search.
+
+The [audit](scripts/retrieval_audit.py) reuses the baseline document IDs, table rendering, corpus order and approximate relevance labels. It fits TF-IDF on documents alone, then scores questions with cosine similarity. Words use unigrams and bigrams with English stop words removed. Characters use within-word 3–5 grams. Fusion sums 1 / (60 + rank) over positive hits from both retrievers. Each question gets equal weight. A complete miss means zero associated documents in the first five results.
+
+| Scope | Method | Queries | R@1 | R@5 | R@10 | Zero hits at 5 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| All | Words | 30 | 25.0% | 72.4% | 83.8% | 5 |
+| All | Characters | 30 | 18.3% | 70.2% | 89.3% | 7 |
+| All | Fusion | 30 | 25.0% | 70.9% | 91.3% | 6 |
+| Finance | Words | 10 | 35.0% | 83.3% | 93.3% | 0 |
+| Finance | Characters | 10 | 35.0% | 86.7% | 90.0% | 0 |
+| Finance | Fusion | 10 | 35.0% | 86.7% | 90.0% | 0 |
+| Biomedical | Words | 10 | 20.0% | 84.0% | 88.0% | 0 |
+| Biomedical | Characters | 10 | 20.0% | 94.0% | 98.0% | 0 |
+| Biomedical | Fusion | 10 | 20.0% | 86.0% | 94.0% | 0 |
+| Legal | Words | 10 | 20.0% | 50.0% | 70.0% | 5 |
+| Legal | Characters | 10 | 0.0% | 30.0% | 80.0% | 7 |
+| Legal | Fusion | 10 | 20.0% | 40.0% | 90.0% | 6 |
+
+Use a separate environment for this optional audit. The output contains IDs and scores only. The source questions and answer text stay in the original sample files.
+
+```bash
+python -m pip install numpy scikit-learn
+python -m scripts.check_retrieval_audit
+python -m scripts.retrieval_audit --out retrieval_audit.csv
+```
+
+The next test is to label relevant passages in a larger held-out legal sample and compare a reranked top ten with the original five. The current sample cannot establish an improvement in generated answers.
 
 ## How it works
 
@@ -290,3 +321,11 @@ and closing tags inside them are escaped.
 
 `data/` contains samples of [RAGBench](https://huggingface.co/datasets/rungalileo/ragbench)
 (FinQA, PubMedQA and CUAD subsets); see the dataset card for its licence.
+
+## Aggregate evidence and privacy boundary
+
+[Open the offline retrieval evidence report](docs/retrieval-evidence.html) locally. It presents only study-level counts and scores, not question text, source documents or generated answers. The 90 audit observations are not an independent answer-quality benchmark. The main pipeline's configuration defaults to a remote OpenAI provider; offline research scripts do not. Do not send confidential data to a remote provider without authorization. The benchmark dataset card does not establish rights to all underlying document excerpts; verify original-source permissions before expanding use or redistributing source content.
+
+## Offline lexical comparison (optional)
+
+The [lexical comparison](docs/RETRIEVAL_COMPARISON.md) evaluates word and character TF-IDF and rank fusion alongside BM25 on the same 30-query/89-ID pooled RAGBench sample. Under common table rendering, mean Recall@5 is 77.1% BM25, 72.4% word TF-IDF, 70.2% character TF-IDF and 70.9% word/character fusion. Source-associated document IDs are approximate relevance labels, not verified answer quality. The original raw-input comparison is separately documented. No model API or new dataset redistribution is needed.
