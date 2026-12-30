@@ -321,3 +321,7 @@ and closing tags inside them are escaped.
 
 `data/` contains samples of [RAGBench](https://huggingface.co/datasets/rungalileo/ragbench)
 (FinQA, PubMedQA and CUAD subsets); see the dataset card for its licence.
+
+## Aggregate evidence and privacy boundary
+
+[Open the offline retrieval evidence report](docs/retrieval-evidence.html) locally. It presents only study-level counts and scores, not question text, source documents or generated answers. The 90 audit observations are not an independent answer-quality benchmark. The main pipeline's configuration defaults to a remote OpenAI provider; offline research scripts do not. Do not send confidential data to a remote provider without authorization. The benchmark dataset card does not establish rights to all underlying document excerpts; verify original-source permissions before expanding use or redistributing source content.
