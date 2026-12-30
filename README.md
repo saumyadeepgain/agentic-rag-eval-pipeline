@@ -8,7 +8,7 @@ When a question goes unanswered, did search miss the evidence, did reranking dis
 
 **BM25 recovered 77.1% of associated documents in the top five on average.** The lowest recall was on the ten legal questions. Review missed documents there before deciding whether an extra model call is worthwhile.
 
-89 documents, 30 questions
+89 associated document IDs, 30 questions
 
 | Domain | Questions | Recall@1 | Recall@5 | MRR | nDCG@5 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -325,3 +325,7 @@ and closing tags inside them are escaped.
 ## Aggregate evidence and privacy boundary
 
 [Open the offline retrieval evidence report](docs/retrieval-evidence.html) locally. It presents only study-level counts and scores, not question text, source documents or generated answers. The 90 audit observations are not an independent answer-quality benchmark. The main pipeline's configuration defaults to a remote OpenAI provider; offline research scripts do not. Do not send confidential data to a remote provider without authorization. The benchmark dataset card does not establish rights to all underlying document excerpts; verify original-source permissions before expanding use or redistributing source content.
+
+## Offline lexical comparison (optional)
+
+The [lexical comparison](docs/RETRIEVAL_COMPARISON.md) evaluates word and character TF-IDF and rank fusion alongside BM25 on the same 30-query/89-ID pooled RAGBench sample. Under common table rendering, mean Recall@5 is 77.1% BM25, 72.4% word TF-IDF, 70.2% character TF-IDF and 70.9% word/character fusion. Source-associated document IDs are approximate relevance labels, not verified answer quality. The original raw-input comparison is separately documented. No model API or new dataset redistribution is needed.

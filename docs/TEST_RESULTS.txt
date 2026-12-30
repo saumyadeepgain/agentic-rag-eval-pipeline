@@ -1,0 +1,16 @@
+test_bm25_tokenization_positive_filters_and_ties (test_retrieval_comparison.RetrievalComparisonTests.test_bm25_tokenization_positive_filters_and_ties) ... ok
+test_corrupted_sample_count_rejected (test_retrieval_comparison.RetrievalComparisonTests.test_corrupted_sample_count_rejected) ... ok
+test_metric_recall_ndcg_and_mrr_at_different_cutoffs (test_retrieval_comparison.RetrievalComparisonTests.test_metric_recall_ndcg_and_mrr_at_different_cutoffs) ... ok
+test_missing_gold_rejected (test_retrieval_comparison.RetrievalComparisonTests.test_missing_gold_rejected) ... ok
+test_non_mapping_record_rejected (test_retrieval_comparison.RetrievalComparisonTests.test_non_mapping_record_rejected) ... ok
+test_reciprocal_rank_fusion_one_based_and_duplicate_safe (test_retrieval_comparison.RetrievalComparisonTests.test_reciprocal_rank_fusion_one_based_and_duplicate_safe) ... ok
+test_table_rendering_and_source_id_order (test_retrieval_comparison.RetrievalComparisonTests.test_table_rendering_and_source_id_order) ... ok
+test_tfidf_and_fusion_share_gold_and_positive_rankings (test_retrieval_comparison.RetrievalComparisonTests.test_tfidf_and_fusion_share_gold_and_positive_rankings) ... ok
+test_tie_order_not_labels_and_nonfinite_rejected (test_retrieval_comparison.RetrievalComparisonTests.test_tie_order_not_labels_and_nonfinite_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 3.270s
+
+OK
+
+Earlier rendered benchmark run byte-identical to saved aggregate JSON; latest change only rejects malformed records.
