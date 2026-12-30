@@ -1,4 +1,5 @@
 """Inspect query-level misses on complete RAGBench documents without calling a model."""
+
 import argparse
 import csv
 from pathlib import Path
@@ -29,8 +30,10 @@ def fuse(*scores):
 def similarities(documents, questions, analyzer):
     words = analyzer == "word"
     vectorizer = TfidfVectorizer(
-        analyzer=analyzer, ngram_range=(1, 2) if words else (3, 5),
-        sublinear_tf=True, stop_words="english" if words else None,
+        analyzer=analyzer,
+        ngram_range=(1, 2) if words else (3, 5),
+        sublinear_tf=True,
+        stop_words="english" if words else None,
     )
     matrix = vectorizer.fit_transform([d["text"] for d in documents])
     return (vectorizer.transform([q["question"] for q in questions]) @ matrix.T).toarray()
@@ -43,13 +46,13 @@ def audit(documents, questions):
     words = similarities(documents, questions, "word")
     chars = similarities(documents, questions, "char_wb")
     rows = []
-    for q, w, c in zip(questions, words, chars):
+    for q, w, c in zip(questions, words, chars, strict=True):
         gold = set(q["gold_doc_ids"])
         if not gold or not gold.issubset(ids):
             raise ValueError(f"Check relevance labels for {q['query_id']}")
         for method, scores in (("Words", w), ("Characters", c), ("Fusion", fuse(w, c))):
-            hits = [ids[i] for i in rank(scores)[:max(CUTOFFS)]]
-            row = dict(domain=q["metadata"]["domain"], query=q["query_id"], method=method)
+            hits = [ids[i] for i in rank(scores)[: max(CUTOFFS)]]
+            row = {"domain": q["metadata"]["domain"], "query": q["query_id"], "method": method}
             for k in CUTOFFS:
                 row[f"recall@{k}"] = len(gold.intersection(hits[:k])) / len(gold)
             row["top5"] = " ".join(hits[:5])
