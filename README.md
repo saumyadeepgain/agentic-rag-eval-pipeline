@@ -1,5 +1,9 @@
 # Evaluating retrieval and answer quality in an agentic RAG pipeline
 
+[**Explore retrieval and citations**](https://saumyadeep-gain.onrender.com/models/rag.html) · [Training and evaluation notes](https://github.com/saumyadeepgain/feature-prioritization-engine/tree/main/studies/models)
+
+On 30 RAGBench queries, the document BM25 baseline reached 77.1% mean Recall@5. A separate chunked BM25 and MiniLM pipeline with an extractive reader reached 69.1% and cited a paired source for 17 of 30 answers. The different indexing units matter. The website lets you inspect the saved results and search project notes locally.
+
 When a question goes unanswered, did search miss the evidence, did reranking discard it, or did the model decline to answer? This project records each step so that dense retrieval, hybrid search, reranking and an agent loop can be compared on the same questions.
 
 [Run without an API key](#offline-retrieval-baseline) · [Evaluation logic](src/evaluator.py) · [Compare runs](src/compare_runs.py) · [Engineering audit](docs/AUDIT.md)
