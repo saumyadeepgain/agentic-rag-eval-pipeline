@@ -1,0 +1,55 @@
+Parity before assert {
+  new: [ 4566, 1317, 441, 4499, 738 ],
+  old: [ 4566, 1317, 441, 4499, 738 ]
+}
+{
+  "lexical": {
+    "supported": 4499,
+    "rejected": 30,
+    "precision": 0.3801436417405999,
+    "selective": 0.38145371852101406,
+    "f1": 0.19982366661209736
+  },
+  "prior-default": {
+    "supported": 4566,
+    "rejected": 441,
+    "precision": 0.4080428954423593,
+    "selective": 0.4217131306325276,
+    "f1": 0.1976216719258858
+  },
+  "prior-strict": {
+    "supported": 1317,
+    "rejected": 5207,
+    "precision": 0.6229895931882686,
+    "selective": 0.5494820180240882,
+    "f1": 0.05473603920578547
+  },
+  "new-balanced": {
+    "supported": 3092,
+    "rejected": 3633,
+    "precision": 0.5494935134174516,
+    "selective": 0.5664111850416912,
+    "f1": 0.1223070168649055
+  },
+  "new-strict": {
+    "supported": 1254,
+    "rejected": 5338,
+    "precision": 0.6551724137931034,
+    "selective": 0.5552092984081529,
+    "f1": 0.05063326106988397
+  },
+  "new-recall": {
+    "supported": 4184,
+    "rejected": 1910,
+    "precision": 0.47196841511562326,
+    "selective": 0.5132653920660322,
+    "f1": 0.17371940815135917
+  },
+  "new-rank-only": {
+    "supported": 4627,
+    "rejected": 30,
+    "precision": 0.3909590198563583,
+    "selective": 0.39223448159690055,
+    "f1": 0.20220883732334374
+  }
+}

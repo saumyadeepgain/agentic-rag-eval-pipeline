@@ -1,0 +1,4 @@
+# Optional local contextual reader only. No runtime network calls.
+numpy>=1.26,<3
+onnxruntime==1.23.2
+tokenizers==0.22.2

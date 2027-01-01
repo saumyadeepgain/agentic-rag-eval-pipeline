@@ -1,0 +1,435 @@
+{
+  "version": 2,
+  "evaluation": "SQuAD 2.0 official dev; unchanged 12 paragraph article batches and baseline candidate shortlist; no tuning on dev",
+  "source_sha256": "80a5225e94905956a6446d296ca1093975c4d3b3260f1d6c8f68bc2ab77182d8",
+  "total": 11873,
+  "articles": 35,
+  "skippedCandidates": 38,
+  "baselineParity": true,
+  "protocol": {
+    "training_source": "SQuAD v2.0 official train only; article%10==0 (excluded from original neural fitting)",
+    "rank_fit_article_mod50": [
+      0,
+      10,
+      20
+    ],
+    "rank_selection_and_gate_fit_mod50": [
+      30
+    ],
+    "calibration_article_mod50": [
+      40
+    ],
+    "rank_fit_queries": 8103,
+    "gate_fit_queries": 2611,
+    "calibration_queries": 2595,
+    "article_counts": {
+      "rank": 27,
+      "gate": 9,
+      "cal": 9
+    },
+    "candidate_rows": 76790,
+    "positive_rows": 5595,
+    "gate_rows": 2605,
+    "gate_positive": 1228,
+    "rank_selection": {
+      "tree": {
+        "supported": 1219,
+        "answerable": 1552,
+        "recall": 0.7854381443298969
+      },
+      "old": {
+        "supported": 1228,
+        "answerable": 1552,
+        "recall": 0.7912371134020618
+      }
+    },
+    "calibration": {
+      "balanced": {
+        "target_false_acceptance": 0.4,
+        "threshold": 0.4572046186336035,
+        "answerable": 1525,
+        "unsupported": 1070,
+        "correct_supported": 616,
+        "answerable_accepted": 711,
+        "unsupported_rejected": 643,
+        "unsupported_accepted": 427,
+        "supported_recall": 0.4039344262295082,
+        "false_acceptance": 0.3990654205607477,
+        "rejection": 0.6009345794392523,
+        "accepted_answerable_precision": 0.8663853727144867,
+        "micro_accepted_precision": 0.5413005272407733
+      },
+      "strict": {
+        "target_false_acceptance": 0.1,
+        "threshold": 0.6736250659278971,
+        "answerable": 1525,
+        "unsupported": 1070,
+        "correct_supported": 224,
+        "answerable_accepted": 241,
+        "unsupported_rejected": 964,
+        "unsupported_accepted": 106,
+        "supported_recall": 0.14688524590163934,
+        "false_acceptance": 0.09906542056074766,
+        "rejection": 0.9009345794392524,
+        "accepted_answerable_precision": 0.9294605809128631,
+        "micro_accepted_precision": 0.6455331412103746
+      },
+      "recall": {
+        "target_false_acceptance": 0.7,
+        "threshold": 0.2686117167156572,
+        "answerable": 1525,
+        "unsupported": 1070,
+        "correct_supported": 924,
+        "answerable_accepted": 1153,
+        "unsupported_rejected": 323,
+        "unsupported_accepted": 747,
+        "supported_recall": 0.6059016393442623,
+        "false_acceptance": 0.6981308411214954,
+        "rejection": 0.3018691588785047,
+        "accepted_answerable_precision": 0.8013876843018214,
+        "micro_accepted_precision": 0.4863157894736842
+      }
+    },
+    "serialized_gate_parity_max_abs_error": 0,
+    "feature_fixture": {
+      "rank_count": 52,
+      "gate_count": 62
+    },
+    "caveat": "Original checkpoint selection used all article%10==0; the new rank/gate/calibration partitions are disjoint for this refinement. Dev has been reported previously but is not read by fit; no tuning after final evaluation."
+  },
+  "methods": {
+    "lexical": {
+      "answerable": 5928,
+      "unsupported": 5945,
+      "supported": 4499,
+      "accepted_answerable": 5920,
+      "rejected_unsupported": 30,
+      "accepted_unsupported": 5915,
+      "extract_exact_match": 17,
+      "extract_token_f1_sum": 1184.5546956765131,
+      "citation_checks": 11835,
+      "invalid_citations": 0,
+      "support_recall": 0.7589406207827261,
+      "answerable_coverage": 0.9986504723346828,
+      "unsupported_rejection": 0.005046257359125316,
+      "unsupported_false_acceptance": 0.9949537426408747,
+      "accepted_precision": 0.3801436417405999,
+      "answerable_sentence_token_f1": 0.19982366661209736,
+      "answerable_sentence_exact_match": 0.0028677462887989206,
+      "overall_selective_accuracy": 0.38145371852101406
+    },
+    "prior-default": {
+      "answerable": 5928,
+      "unsupported": 5945,
+      "supported": 4566,
+      "accepted_answerable": 5686,
+      "rejected_unsupported": 441,
+      "accepted_unsupported": 5504,
+      "extract_exact_match": 16,
+      "extract_token_f1_sum": 1171.501271176651,
+      "citation_checks": 11190,
+      "invalid_citations": 0,
+      "support_recall": 0.770242914979757,
+      "answerable_coverage": 0.9591767881241565,
+      "unsupported_rejection": 0.07417998317914214,
+      "unsupported_false_acceptance": 0.9258200168208579,
+      "accepted_precision": 0.4080428954423593,
+      "answerable_sentence_token_f1": 0.1976216719258858,
+      "answerable_sentence_exact_match": 0.002699055330634278,
+      "overall_selective_accuracy": 0.4217131306325276
+    },
+    "prior-strict": {
+      "answerable": 5928,
+      "unsupported": 5945,
+      "supported": 1317,
+      "accepted_answerable": 1376,
+      "rejected_unsupported": 5207,
+      "accepted_unsupported": 738,
+      "extract_exact_match": 7,
+      "extract_token_f1_sum": 324.47524041189627,
+      "citation_checks": 2114,
+      "invalid_citations": 0,
+      "support_recall": 0.222165991902834,
+      "answerable_coverage": 0.2321187584345479,
+      "unsupported_rejection": 0.8758620689655172,
+      "unsupported_false_acceptance": 0.12413793103448276,
+      "accepted_precision": 0.6229895931882686,
+      "answerable_sentence_token_f1": 0.05473603920578547,
+      "answerable_sentence_exact_match": 0.0011808367071524967,
+      "overall_selective_accuracy": 0.5494820180240882
+    },
+    "new-balanced": {
+      "answerable": 5928,
+      "unsupported": 5945,
+      "supported": 3092,
+      "accepted_answerable": 3315,
+      "rejected_unsupported": 3633,
+      "accepted_unsupported": 2312,
+      "extract_exact_match": 10,
+      "extract_token_f1_sum": 725.0359959751598,
+      "citation_checks": 5627,
+      "invalid_citations": 0,
+      "support_recall": 0.5215924426450742,
+      "answerable_coverage": 0.5592105263157895,
+      "unsupported_rejection": 0.6111017661900757,
+      "unsupported_false_acceptance": 0.38889823380992433,
+      "accepted_precision": 0.5494935134174516,
+      "answerable_sentence_token_f1": 0.1223070168649055,
+      "answerable_sentence_exact_match": 0.0016869095816464238,
+      "overall_selective_accuracy": 0.5664111850416912
+    },
+    "new-strict": {
+      "answerable": 5928,
+      "unsupported": 5945,
+      "supported": 1254,
+      "accepted_answerable": 1307,
+      "rejected_unsupported": 5338,
+      "accepted_unsupported": 607,
+      "extract_exact_match": 8,
+      "extract_token_f1_sum": 300.1539716222722,
+      "citation_checks": 1914,
+      "invalid_citations": 0,
+      "support_recall": 0.21153846153846154,
+      "answerable_coverage": 0.2204790823211876,
+      "unsupported_rejection": 0.8978973927670311,
+      "unsupported_false_acceptance": 0.10210260723296888,
+      "accepted_precision": 0.6551724137931034,
+      "answerable_sentence_token_f1": 0.05063326106988397,
+      "answerable_sentence_exact_match": 0.001349527665317139,
+      "overall_selective_accuracy": 0.5552092984081529
+    },
+    "new-recall": {
+      "answerable": 5928,
+      "unsupported": 5945,
+      "supported": 4184,
+      "accepted_answerable": 4830,
+      "rejected_unsupported": 1910,
+      "accepted_unsupported": 4035,
+      "extract_exact_match": 16,
+      "extract_token_f1_sum": 1029.8086515212572,
+      "citation_checks": 8865,
+      "invalid_citations": 0,
+      "support_recall": 0.7058029689608637,
+      "answerable_coverage": 0.8147773279352226,
+      "unsupported_rejection": 0.32127838519764507,
+      "unsupported_false_acceptance": 0.6787216148023549,
+      "accepted_precision": 0.47196841511562326,
+      "answerable_sentence_token_f1": 0.17371940815135917,
+      "answerable_sentence_exact_match": 0.002699055330634278,
+      "overall_selective_accuracy": 0.5132653920660322
+    },
+    "new-rank-only": {
+      "answerable": 5928,
+      "unsupported": 5945,
+      "supported": 4627,
+      "accepted_answerable": 5920,
+      "rejected_unsupported": 30,
+      "accepted_unsupported": 5915,
+      "extract_exact_match": 17,
+      "extract_token_f1_sum": 1198.6939876527817,
+      "citation_checks": 11835,
+      "invalid_citations": 0,
+      "support_recall": 0.7805330634278003,
+      "answerable_coverage": 0.9986504723346828,
+      "unsupported_rejection": 0.005046257359125316,
+      "unsupported_false_acceptance": 0.9949537426408747,
+      "accepted_precision": 0.3909590198563583,
+      "answerable_sentence_token_f1": 0.20220883732334374,
+      "answerable_sentence_exact_match": 0.0028677462887989206,
+      "overall_selective_accuracy": 0.39223448159690055
+    }
+  },
+  "confidenceBins": [
+    {
+      "n": 66,
+      "correct": 1
+    },
+    {
+      "n": 1352,
+      "correct": 133
+    },
+    {
+      "n": 2191,
+      "correct": 475
+    },
+    {
+      "n": 1659,
+      "correct": 545
+    },
+    {
+      "n": 1738,
+      "correct": 734
+    },
+    {
+      "n": 1783,
+      "correct": 866
+    },
+    {
+      "n": 1480,
+      "correct": 811
+    },
+    {
+      "n": 906,
+      "correct": 548
+    },
+    {
+      "n": 510,
+      "correct": 376
+    },
+    {
+      "n": 150,
+      "correct": 138
+    }
+  ],
+  "pairedComparisons": {
+    "new-balanced vs prior-default": {
+      "support_recall": {
+        "delta": -0.24865047233468285,
+        "paired_article_bootstrap95": [
+          -0.26800731261425964,
+          -0.22964968691826027
+        ]
+      },
+      "unsupported_rejection": {
+        "delta": 0.5369217830109336,
+        "paired_article_bootstrap95": [
+          0.5013927576601671,
+          0.574982602644398
+        ]
+      },
+      "accepted_precision": {
+        "delta": 0.14145061797509229,
+        "paired_article_bootstrap95": [
+          0.1218701476896416,
+          0.16053749974747528
+        ]
+      },
+      "overall_selective_accuracy": {
+        "delta": 0.1446980544091636,
+        "paired_article_bootstrap95": [
+          0.11563700384122916,
+          0.17303773738691008
+        ]
+      },
+      "answerable_sentence_token_f1": {
+        "delta": -0.07531465506098031,
+        "paired_article_bootstrap95": [
+          -0.08731600635728129,
+          -0.06499732665891608
+        ]
+      }
+    },
+    "new-strict vs prior-strict": {
+      "support_recall": {
+        "delta": -0.010627530364372473,
+        "paired_article_bootstrap95": [
+          -0.02957746478873241,
+          0.007315045719035768
+        ]
+      },
+      "unsupported_rejection": {
+        "delta": 0.02203532380151385,
+        "paired_article_bootstrap95": [
+          0.0014998125234345627,
+          0.047022481551398765
+        ]
+      },
+      "accepted_precision": {
+        "delta": 0.032182820604834794,
+        "paired_article_bootstrap95": [
+          -0.010736284199971302,
+          0.07259811021449758
+        ]
+      },
+      "overall_selective_accuracy": {
+        "delta": 0.00572728038406467,
+        "paired_article_bootstrap95": [
+          -0.006176945737907391,
+          0.01911417985853825
+        ]
+      },
+      "answerable_sentence_token_f1": {
+        "delta": -0.0041027781359015,
+        "paired_article_bootstrap95": [
+          -0.008897449360403917,
+          0.00048005858310806726
+        ]
+      }
+    },
+    "new-recall vs prior-default": {
+      "support_recall": {
+        "delta": -0.06443994601889336,
+        "paired_article_bootstrap95": [
+          -0.07618558466016101,
+          -0.05360443622920519
+        ]
+      },
+      "unsupported_rejection": {
+        "delta": 0.24709840201850292,
+        "paired_article_bootstrap95": [
+          0.21342078708375378,
+          0.28412350261515096
+        ]
+      },
+      "accepted_precision": {
+        "delta": 0.06392551967326399,
+        "paired_article_bootstrap95": [
+          0.05452526528642654,
+          0.07377401193426514
+        ]
+      },
+      "overall_selective_accuracy": {
+        "delta": 0.09155226143350459,
+        "paired_article_bootstrap95": [
+          0.07292353328938689,
+          0.11154866877835806
+        ]
+      },
+      "answerable_sentence_token_f1": {
+        "delta": -0.023902263774526644,
+        "paired_article_bootstrap95": [
+          -0.029531212488335568,
+          -0.018275064568916338
+        ]
+      }
+    },
+    "new-rank-only vs lexical": {
+      "support_recall": {
+        "delta": 0.021592442645074206,
+        "paired_article_bootstrap95": [
+          0.013845903241570312,
+          0.028508771929824595
+        ]
+      },
+      "unsupported_rejection": {
+        "delta": 0,
+        "paired_article_bootstrap95": [
+          0,
+          0
+        ]
+      },
+      "accepted_precision": {
+        "delta": 0.01081537811575839,
+        "paired_article_bootstrap95": [
+          0.007046388725778008,
+          0.014225403817914817
+        ]
+      },
+      "overall_selective_accuracy": {
+        "delta": 0.01078076307588649,
+        "paired_article_bootstrap95": [
+          0.00731560375247442,
+          0.014193025141930216
+        ]
+      },
+      "answerable_sentence_token_f1": {
+        "delta": 0.002385170711246387,
+        "paired_article_bootstrap95": [
+          0.0008784627013015134,
+          0.003998726955441928
+        ]
+      }
+    }
+  },
+  "note": "Hit = selected exact sentence and source paragraph encloses any annotated gold span. This is evidence retrieval, not generative or exact-span QA. Sentence token F1 ignores refusals on answerable items (counted as zero) and is not comparable to previous RAGBench span reader. Unsupported acceptance = any returned sentence. Confidence score not truth probability. Bootstraps resample whole dev articles to preserve clustering."
+}

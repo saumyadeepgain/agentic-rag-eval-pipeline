@@ -1,0 +1,71 @@
+Scored 40 / 120
+Scored 80 / 120
+Scored 120 / 120
+Calibration frozen 0.9080295562744142 {'answerable': 60, 'unsupported': 60, 'accepted_answerable': 50, 'unsupported_accepted': 11, 'unsupported_rejected': 49, 'answerable_exact_matches': 45, 'answerable_token_f1': 0.775, 'answerable_exact_match': 0.75, 'unsupported_rejection': 0.8166666666666667, 'gold_paragraph_hit': 46, 'exact_span_or_sentence_support': 43, 'overall_squad_style_f1': 0.7958333333333333, 'total_accepted': 61}
+Scored 40 / 200
+Scored 80 / 200
+Scored 120 / 200
+Scored 160 / 200
+Scored 200 / 200
+{
+  "lexical": {
+    "answerable": 100,
+    "unsupported": 100,
+    "accepted_answerable": 100,
+    "unsupported_accepted": 100,
+    "unsupported_rejected": 0,
+    "answerable_exact_matches": 1,
+    "answerable_token_f1": 0.2174832021905962,
+    "answerable_exact_match": 0.01,
+    "unsupported_rejection": 0.0,
+    "gold_paragraph_hit": 94,
+    "exact_span_or_sentence_support": 82,
+    "overall_squad_style_f1": 0.10874160109529811,
+    "total_accepted": 200
+  },
+  "prior_default": {
+    "answerable": 100,
+    "unsupported": 100,
+    "accepted_answerable": 96,
+    "unsupported_accepted": 90,
+    "unsupported_rejected": 10,
+    "answerable_exact_matches": 1,
+    "answerable_token_f1": 0.2120227490468798,
+    "answerable_exact_match": 0.01,
+    "unsupported_rejection": 0.1,
+    "gold_paragraph_hit": 93,
+    "exact_span_or_sentence_support": 84,
+    "overall_squad_style_f1": 0.1560113745234399,
+    "total_accepted": 186
+  },
+  "prior_strict": {
+    "answerable": 100,
+    "unsupported": 100,
+    "accepted_answerable": 20,
+    "unsupported_accepted": 18,
+    "unsupported_rejected": 82,
+    "answerable_exact_matches": 0,
+    "answerable_token_f1": 0.046577544193015685,
+    "answerable_exact_match": 0.0,
+    "unsupported_rejection": 0.82,
+    "gold_paragraph_hit": 20,
+    "exact_span_or_sentence_support": 20,
+    "overall_squad_style_f1": 0.43328877209650785,
+    "total_accepted": 38
+  },
+  "contextual": {
+    "answerable": 100,
+    "unsupported": 100,
+    "accepted_answerable": 87,
+    "unsupported_accepted": 23,
+    "unsupported_rejected": 77,
+    "answerable_exact_matches": 75,
+    "answerable_token_f1": 0.8143780239368473,
+    "answerable_exact_match": 0.75,
+    "unsupported_rejection": 0.77,
+    "gold_paragraph_hit": 83,
+    "exact_span_or_sentence_support": 73,
+    "overall_squad_style_f1": 0.7921890119684236,
+    "total_accepted": 110
+  }
+}

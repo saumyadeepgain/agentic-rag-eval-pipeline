@@ -1,0 +1,416 @@
+{
+  "squad": {
+    "strictHit": 1317,
+    "strictAccept": 1376,
+    "strictFalse": 738,
+    "answerable": 5928,
+    "unanswerable": 5945,
+    "lexical": 4499,
+    "neural": 4566,
+    "answered": 5686,
+    "abstain": 441
+  },
+  "documents": 89,
+  "lex": {
+    "f1": 0.24495146261591658,
+    "paired": 0.7,
+    "answered": 1
+  },
+  "neural": {
+    "f1": 0.22832567611621327,
+    "paired": 0.6666666666666666,
+    "answered": 0.9333333333333333
+  },
+  "tests": [
+    {
+      "id": 0,
+      "lex": {
+        "f1": 0.3157894736842105,
+        "paired": true,
+        "answered": true
+      },
+      "neural": {
+        "f1": 0.3157894736842105,
+        "paired": true,
+        "answered": true
+      }
+    },
+    {
+      "id": 1,
+      "lex": {
+        "f1": 0.14545454545454545,
+        "paired": true,
+        "answered": true
+      },
+      "neural": {
+        "f1": 0.1836734693877551,
+        "paired": true,
+        "answered": true
+      }
+    },
+    {
+      "id": 2,
+      "lex": {
+        "f1": 0.2909090909090909,
+        "paired": true,
+        "answered": true
+      },
+      "neural": {
+        "f1": 0.4,
+        "paired": true,
+        "answered": true
+      }
+    },
+    {
+      "id": 3,
+      "lex": {
+        "f1": 0.5263157894736842,
+        "paired": true,
+        "answered": true
+      },
+      "neural": {
+        "f1": 0.14035087719298245,
+        "paired": true,
+        "answered": true
+      }
+    },
+    {
+      "id": 4,
+      "lex": {
+        "f1": 0.1702127659574468,
+        "paired": true,
+        "answered": true
+      },
+      "neural": {
+        "f1": 0.1702127659574468,
+        "paired": true,
+        "answered": true
+      }
+    },
+    {
+      "id": 5,
+      "lex": {
+        "f1": 0.42105263157894735,
+        "paired": true,
+        "answered": true
+      },
+      "neural": {
+        "f1": 0.42105263157894735,
+        "paired": true,
+        "answered": true
+      }
+    },
+    {
+      "id": 6,
+      "lex": {
+        "f1": 0.27586206896551724,
+        "paired": true,
+        "answered": true
+      },
+      "neural": {
+        "f1": 0.14634146341463414,
+        "paired": false,
+        "answered": true
+      }
+    },
+    {
+      "id": 7,
+      "lex": {
+        "f1": 0.1111111111111111,
+        "paired": true,
+        "answered": true
+      },
+      "neural": {
+        "f1": 0.1111111111111111,
+        "paired": true,
+        "answered": true
+      }
+    },
+    {
+      "id": 8,
+      "lex": {
+        "f1": 0.4755244755244755,
+        "paired": true,
+        "answered": true
+      },
+      "neural": {
+        "f1": 0.4755244755244755,
+        "paired": true,
+        "answered": true
+      }
+    },
+    {
+      "id": 9,
+      "lex": {
+        "f1": 0.2711864406779661,
+        "paired": true,
+        "answered": true
+      },
+      "neural": {
+        "f1": 0.2711864406779661,
+        "paired": true,
+        "answered": true
+      }
+    },
+    {
+      "id": 10,
+      "lex": {
+        "f1": 0.0851063829787234,
+        "paired": false,
+        "answered": true
+      },
+      "neural": {
+        "f1": 0.0851063829787234,
+        "paired": false,
+        "answered": true
+      }
+    },
+    {
+      "id": 11,
+      "lex": {
+        "f1": 0.1927710843373494,
+        "paired": false,
+        "answered": true
+      },
+      "neural": {
+        "f1": 0.14285714285714285,
+        "paired": false,
+        "answered": true
+      }
+    },
+    {
+      "id": 12,
+      "lex": {
+        "f1": 0.05405405405405406,
+        "paired": false,
+        "answered": true
+      },
+      "neural": {
+        "f1": 0.05405405405405406,
+        "paired": false,
+        "answered": true
+      }
+    },
+    {
+      "id": 13,
+      "lex": {
+        "f1": 0.13114754098360656,
+        "paired": false,
+        "answered": true
+      },
+      "neural": {
+        "f1": 0.13114754098360656,
+        "paired": false,
+        "answered": true
+      }
+    },
+    {
+      "id": 14,
+      "lex": {
+        "f1": 0.143646408839779,
+        "paired": false,
+        "answered": true
+      },
+      "neural": {
+        "f1": 0,
+        "paired": false,
+        "answered": false
+      }
+    },
+    {
+      "id": 15,
+      "lex": {
+        "f1": 0.17757009345794392,
+        "paired": true,
+        "answered": true
+      },
+      "neural": {
+        "f1": 0.17757009345794392,
+        "paired": true,
+        "answered": true
+      }
+    },
+    {
+      "id": 16,
+      "lex": {
+        "f1": 0.2987012987012987,
+        "paired": false,
+        "answered": true
+      },
+      "neural": {
+        "f1": 0,
+        "paired": false,
+        "answered": false
+      }
+    },
+    {
+      "id": 17,
+      "lex": {
+        "f1": 0.125,
+        "paired": false,
+        "answered": true
+      },
+      "neural": {
+        "f1": 0.32592592592592595,
+        "paired": false,
+        "answered": true
+      }
+    },
+    {
+      "id": 18,
+      "lex": {
+        "f1": 0.12834224598930483,
+        "paired": false,
+        "answered": true
+      },
+      "neural": {
+        "f1": 0.12834224598930483,
+        "paired": false,
+        "answered": true
+      }
+    },
+    {
+      "id": 19,
+      "lex": {
+        "f1": 0.2708333333333333,
+        "paired": false,
+        "answered": true
+      },
+      "neural": {
+        "f1": 0.2708333333333333,
+        "paired": false,
+        "answered": true
+      }
+    },
+    {
+      "id": 20,
+      "lex": {
+        "f1": 0.21428571428571427,
+        "paired": true,
+        "answered": true
+      },
+      "neural": {
+        "f1": 0.21428571428571427,
+        "paired": true,
+        "answered": true
+      }
+    },
+    {
+      "id": 21,
+      "lex": {
+        "f1": 0.2549019607843137,
+        "paired": true,
+        "answered": true
+      },
+      "neural": {
+        "f1": 0.2549019607843137,
+        "paired": true,
+        "answered": true
+      }
+    },
+    {
+      "id": 22,
+      "lex": {
+        "f1": 0.4566929133858268,
+        "paired": true,
+        "answered": true
+      },
+      "neural": {
+        "f1": 0.4566929133858268,
+        "paired": true,
+        "answered": true
+      }
+    },
+    {
+      "id": 23,
+      "lex": {
+        "f1": 0.15384615384615385,
+        "paired": true,
+        "answered": true
+      },
+      "neural": {
+        "f1": 0.15384615384615385,
+        "paired": true,
+        "answered": true
+      }
+    },
+    {
+      "id": 24,
+      "lex": {
+        "f1": 0.4810126582278481,
+        "paired": true,
+        "answered": true
+      },
+      "neural": {
+        "f1": 0.4810126582278481,
+        "paired": true,
+        "answered": true
+      }
+    },
+    {
+      "id": 25,
+      "lex": {
+        "f1": 0.2028985507246377,
+        "paired": true,
+        "answered": true
+      },
+      "neural": {
+        "f1": 0.36363636363636365,
+        "paired": true,
+        "answered": true
+      }
+    },
+    {
+      "id": 26,
+      "lex": {
+        "f1": 0.17777777777777778,
+        "paired": true,
+        "answered": true
+      },
+      "neural": {
+        "f1": 0.17777777777777778,
+        "paired": true,
+        "answered": true
+      }
+    },
+    {
+      "id": 27,
+      "lex": {
+        "f1": 0.304,
+        "paired": true,
+        "answered": true
+      },
+      "neural": {
+        "f1": 0.304,
+        "paired": true,
+        "answered": true
+      }
+    },
+    {
+      "id": 28,
+      "lex": {
+        "f1": 0.2835820895522388,
+        "paired": true,
+        "answered": true
+      },
+      "neural": {
+        "f1": 0.2835820895522388,
+        "paired": true,
+        "answered": true
+      }
+    },
+    {
+      "id": 29,
+      "lex": {
+        "f1": 0.208955223880597,
+        "paired": true,
+        "answered": true
+      },
+      "neural": {
+        "f1": 0.208955223880597,
+        "paired": true,
+        "answered": true
+      }
+    }
+  ]
+}

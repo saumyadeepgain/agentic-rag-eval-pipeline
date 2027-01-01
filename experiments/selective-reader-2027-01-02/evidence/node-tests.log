@@ -1,0 +1,18 @@
+✔ baseline probe retained (2.224435ms)
+✔ fit partitions and calibration bounds recorded (0.315757ms)
+✔ source quote and offsets exact; no answer generated outside text (7.077247ms)
+✔ unsupported mixed lexical overlap abstains in fixed illustrative fixtures (7.251011ms)
+✔ no context and stop-only queries safely abstain (0.392069ms)
+✔ strict accepted set is always subset of balanced and recall (2.511299ms)
+✔ Unicode source exact citation uses existing UTF-16 offsets (1.048369ms)
+✔ unknown policy fails closed rather than treating undefined as accepted (0.71015ms)
+✔ saved full dev parity and honest policy trade-off (0.775572ms)
+✔ browser script wiring in deterministic DOM stub; not a real-browser test (42.237453ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 317.401144

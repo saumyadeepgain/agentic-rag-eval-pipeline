@@ -1,0 +1,8 @@
+test_legal_outer_sum_not_independent_argmax (test_contextual_reader.SpanTests.test_legal_outer_sum_not_independent_argmax) ... ok
+test_limit_and_order (test_contextual_reader.SpanTests.test_limit_and_order) ... ok
+test_pinned_actual_cpu_inference_and_source_verification (test_contextual_reader.SpanTests.test_pinned_actual_cpu_inference_and_source_verification) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.659s
+
+OK

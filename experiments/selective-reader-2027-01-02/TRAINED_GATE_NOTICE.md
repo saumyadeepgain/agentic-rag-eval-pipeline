@@ -1,0 +1,3 @@
+# Data-derived gate notice
+
+The browser gate coefficients and aggregate evaluation are derived from SQuAD v2.0 (Rajpurkar et al., https://rajpurkar.github.io/SQuAD-explorer/), whose source corpus uses CC BY-SA 4.0. This notice identifies the changed trained gate; to the extent the coefficients are an adaptation of the corpus, they are made available under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). No raw training text, private questions, or imported contextual model weights are included. The optional local contextual reader uses the credited, separately licensed CC BY 4.0 pretrained checkpoint described in SELECTIVE_READER.md. This is an experimental source evidence reader, not a guarantee of truth or factual accuracy.

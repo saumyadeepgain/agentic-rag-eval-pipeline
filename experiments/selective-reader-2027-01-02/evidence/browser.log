@@ -1,0 +1,21 @@
+127.0.0.1 - - [02/Jan/2027 01:20:19] "GET /models/rag.html HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 01:20:19] "GET /models/lab.css HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 01:20:19] "GET /models/rag-data.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 01:20:19] "GET /models/lab.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 01:20:19] "GET /models/rag-weights.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 01:20:19] "GET /models/rag-engine.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 01:20:19] "GET /models/selective-reader.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 01:20:19] "GET /models/selective-weights.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 01:20:19] "GET /models/selective-data.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 01:20:19] "GET /models/rag.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 01:20:21] "GET /models/rag.html HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 01:20:21] "GET /models/lab.css HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 01:20:21] "GET /models/rag-data.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 01:20:21] "GET /models/lab.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 01:20:21] "GET /models/rag-engine.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 01:20:21] "GET /models/rag-weights.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 01:20:21] "GET /models/selective-weights.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 01:20:21] "GET /models/selective-reader.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 01:20:21] "GET /models/selective-data.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Jan/2027 01:20:21] "GET /models/rag.js HTTP/1.1" 200 -
+Browser regression passed desktop and mobile; no external requests or JS errors.
