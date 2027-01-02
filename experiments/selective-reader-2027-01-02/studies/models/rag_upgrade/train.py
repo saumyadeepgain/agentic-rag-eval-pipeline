@@ -27,9 +27,7 @@ validation = torch.where(holdout & eligible)[0]
 calibrate = torch.where(holdout & (impossible == 0))[0]
 target = gold.masked_fill(gold < 0, 12)
 mask = torch.arange(12)[None, :] >= counts[:, None]
-model = nn.Sequential(
-    nn.Linear(22, 32), nn.ReLU(), nn.Linear(32, 12), nn.ReLU(), nn.Linear(12, 1)
-)
+model = nn.Sequential(nn.Linear(22, 32), nn.ReLU(), nn.Linear(32, 12), nn.ReLU(), nn.Linear(12, 1))
 optimizer = torch.optim.AdamW(model.parameters(), lr=0.004)
 criterion = nn.CrossEntropyLoss()
 
@@ -67,26 +65,21 @@ with torch.no_grad():
     scores = scores[scores > -1e4]
     threshold = torch.quantile(scores, 0.05).item()
     assert threshold > -1e4
-    layers = [
-        dict(weight=m.weight.tolist(), bias=m.bias.tolist())
-        for m in model
-        if isinstance(m, nn.Linear)
-    ]
+    layers = [{"weight": m.weight.tolist(), "bias": m.bias.tolist()} for m in model if isinstance(m, nn.Linear)]
     # A numerical reference to test inference parity without exporting any text.
     fixture = torch.linspace(0, 1, 22)
     probe = model(fixture).item()
-result = dict(
-    architecture=[22, 32, 12, 1],
-    train=len(train),
-    validation=len(validation),
-    calibration_answerable=len(calibrate), calibration_candidates=len(scores),
-    best_epoch=best_epoch,
-    validation_ce=history,
-    threshold=threshold,
-    probe=probe,
-    layers=layers,
-)
+result = {
+    "architecture": [22, 32, 12, 1],
+    "train": len(train),
+    "validation": len(validation),
+    "calibration_answerable": len(calibrate),
+    "calibration_candidates": len(scores),
+    "best_epoch": best_epoch,
+    "validation_ce": history,
+    "threshold": threshold,
+    "probe": probe,
+    "layers": layers,
+}
 print({k: v for k, v in result.items() if k != "layers"})
-args.output.write_text(
-    "const ragWeights=" + json.dumps(result, separators=(",", ":")) + ";\n"
-)
+args.output.write_text("const ragWeights=" + json.dumps(result, separators=(",", ":")) + ";\n")

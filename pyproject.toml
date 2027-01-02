@@ -33,7 +33,7 @@ rag-compare = "src.compare_runs:main"
 packages = ["src"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "experiments/selective-reader-2027-01-02/tests"]
 pythonpath = ["."]
 addopts = "-ra"
 
