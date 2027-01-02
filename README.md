@@ -2,7 +2,7 @@
 
 [**Explore retrieval and citations**](https://saumyadeep-gain.onrender.com/models/rag.html) · [Training and evaluation notes](https://github.com/saumyadeepgain/feature-prioritization-engine/blob/main/studies/validation.md)
 
-The browser now runs a local neural sentence reranker trained on 111,279 SQuAD questions. On 5,928 answerable development questions, the top sentence contained a reference answer 77.02% of the time, compared with 75.89% for lexical selection. The default reader rejected only 441 of 5,945 unsupported questions. A stricter mode rejects more and misses more valid evidence.
+The [new browser reader](https://github.com/saumyadeepgain/feature-prioritization-engine/tree/main/studies/round2) uses 65 features per candidate sentence. On 11,873 SQuAD 2.0 development questions, balanced mode found 2,941 supported sentences and correctly rejected 4,219 unsupported questions. Overall accuracy was **60.30%**, up from 56.64% for the prior confidence gate and 42.17% for the original reader. High-recall mode improved evidence hits from 77.02% to 79.82% and unsupported rejection from 7.42% to 14.42%. Strict mode rejected 88.71% but missed most supported answers. These are evidence checks. On 30 longer RAGBench questions balanced mode answered only two.
 
 On 30 RAGBench queries, the document BM25 baseline reached 77.1% mean Recall@5. A separate chunked BM25 and MiniLM pipeline with an extractive reader reached 69.1% and cited a paired source for 17 of 30 answers. The different indexing units matter. The website lets you inspect the saved results and search project notes locally.
 
